@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165003-9490-GibiliscoIsolaLogSimplexScalarCurvature",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $\\operatorname{Scal}_\\infty$ be the scalar curvature of the Euclidean pullback metric on the open probability simplex $\\mathcal P_n^1$ under the coordinatewise logarithm $A_\\infty(x)=(\\log x_1,\\ldots,\\log x_n)$. Prove that if $x,y\\in\\mathcal P_n^1$ and $x$ is more mixed than $y$, then $\\operatorname{Scal}_\\infty(y)\\le \\operatorname{Scal}_\\infty(x)$, with strict inequality whenever $x$ is not a coordinate permutation of $y$.",
+          "title": "Gibilisco–Isola Conjecture 4.1 at p = ∞ for Logarithmic Scalar Curvature",
+          "value": "This endpoint asks whether the scalar curvature of the logarithmic pullback metric quantifies mixing on the positive probability simplex by strictly increasing along the mixing order up to permutations."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，在开概率单纯形 $\\mathcal P_n^1$ 上，取欧氏度量经逐坐标对数映射 $A_\\infty(x)=(\\log x_1,\\ldots,\\log x_n)$ 的拉回，记其标量曲率为 $\\operatorname{Scal}_\\infty$。证明对任意 $x,y\\in\\mathcal P_n^1$，若 $x$ 比 $y$ 更混合，则 $\\operatorname{Scal}_\\infty(y)\\le \\operatorname{Scal}_\\infty(x)$，且当 $x$ 不能由 $y$ 的坐标置换得到时，该不等式为严格不等式。",
+          "title": "Gibilisco–Isola 猜想 4.1 的对数端点（p = ∞）",
+          "value": "这一端点检验对数拉回度量的标量曲率能否刻画正概率向量的混合程度，即在按坐标置换取等价类后随混合严格增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Gibilisco",
+          "Tommaso Isola"
+        ],
+        "locator": "§4.2, Conjecture 4.1, second bullet at p = ∞, printed p. 11.",
+        "path": "README.md",
+        "prior_credit": "Paolo Gibilisco and Tommaso Isola posed the p = ∞ endpoint as part of Conjecture 4.1. The cited TrureTuring theorem proves the endpoint in every dimension n ≥ 3, including strict increase under mixing outside permutation classes.",
+        "revision": "4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
+        "sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640"
+      },
+      "state": "preparing",
+      "target_digest": "5223b1330a52f276f4e3320035e05d430d5f7995c311e598f4f37b490606bdc3"
+    }
+  }
 }
