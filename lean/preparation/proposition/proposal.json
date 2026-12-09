@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$",
+      "id": "dimension",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → ∀ x y : Fin n → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The simplex $\\mathcal P_n^1$ consists of real vectors with $x_i>0$ for every $i$ and $\\sum_{i=1}^n x_i=1$.",
+      "id": "positive-simplex",
+      "lean_fragment": "{x | (∀ i, 0 < x i) ∧ (∑ i, x i = 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Euclidean pullback metric on the open probability simplex $\\mathcal P_n^1$ under the coordinatewise logarithm $A_\\infty(x)=(\\log x_1,\\ldots,\\log x_n)$",
+      "id": "log-pullback",
+      "lean_fragment": "noncomputable def GibiliscoIsolaLogSimplex.chart {n : ℕ} (t : Fin (n - 1) → ℝ) : Fin n → ℝ :=\n  fun k => if h : k.val < n - 1 then t ⟨k.val, h⟩ else 1 - ∑ i, t i\n\n/-- The Euclidean pullback metric under the coordinatewise logarithm. -/\nnoncomputable def GibiliscoIsolaLogSimplex.metric {n : ℕ} (t : Fin (n - 1) → ℝ) :\n    Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ :=\n  fun i j => ∑ k,\n    (fderiv ℝ (fun s => Real.log (GibiliscoIsolaLogSimplex.chart s k)) t (Pi.single i 1)) *\n      (fderiv ℝ (fun s => Real.log (GibiliscoIsolaLogSimplex.chart s k)) t (Pi.single j 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\operatorname{Scal}_\\infty$ be the scalar curvature of the Euclidean pullback metric",
+      "id": "scalar-curvature",
+      "lean_fragment": "noncomputable def GibiliscoIsolaLogSimplex.christoffel {n : ℕ}\n    (t : Fin (n - 1) → ℝ) (k i j : Fin (n - 1)) : ℝ :=\n  (1 / 2 : ℝ) * ∑ l,\n    (GibiliscoIsolaLogSimplex.metric t)⁻¹ k l *\n      (fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s l j) t (Pi.single i 1) +\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s l i) t (Pi.single j 1) -\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s i j) t (Pi.single l 1))\n\n/-- The Ricci tensor in the simplex coordinates. -/\nnoncomputable def GibiliscoIsolaLogSimplex.ricci {n : ℕ}\n    (t : Fin (n - 1) → ℝ) (i j : Fin (n - 1)) : ℝ :=\n  ∑ k,\n    (fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.christoffel s k i j) t (Pi.single k 1) -\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.christoffel s k i k) t (Pi.single j 1) +\n       (∑ l, (GibiliscoIsolaLogSimplex.christoffel t k k l *\n           GibiliscoIsolaLogSimplex.christoffel t l i j -\n         GibiliscoIsolaLogSimplex.christoffel t k j l *\n           GibiliscoIsolaLogSimplex.christoffel t l i k)))\n\n/-- The scalar curvature obtained by contracting Ricci with the inverse metric. -/\nnoncomputable def GibiliscoIsolaLogSimplex.scalarCurvature {n : ℕ} (t : Fin (n - 1) → ℝ) : ℝ :=\n  ∑ i, ∑ j, (GibiliscoIsolaLogSimplex.metric t)⁻¹ i j * GibiliscoIsolaLogSimplex.ricci t i j\n\n/-- The logarithmic scalar curvature at a simplex point. -/\nnoncomputable def GibiliscoIsolaLogSimplex.scalInfty {n : ℕ} (x : Fin n → ℝ) : ℝ :=\n  GibiliscoIsolaLogSimplex.scalarCurvature (fun i => x (Fin.castLE (Nat.sub_le n 1) i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x^\\downarrow$ for the coordinates sorted in decreasing order.",
+      "id": "descending-order",
+      "lean_fragment": "(List.ofFn x).mergeSort (fun a b => decide (b ≤ a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper calls $x$ more mixed than $y$ if $\\sum_{i=1}^k x_i^\\downarrow\\le\\sum_{i=1}^k y_i^\\downarrow$ for every $1\\le k<n$, with equality of the sums for $k=n$.",
+      "id": "mixing-order",
+      "lean_fragment": "noncomputable def GibiliscoIsolaLogSimplex.prefixSum (xs : List ℝ) (k : ℕ) : ℝ := (xs.take k).sum\n\n/-- The majorization relation in the paper, with the more mixed vector first. -/\nnoncomputable def GibiliscoIsolaLogSimplex.moreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  (∀ k < n,\n    GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc x) k ≤\n      GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc y) k) ∧\n    GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc x) n =\n      GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc y) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $x,y\\in\\mathcal P_n^1$ and $x$ is more mixed than $y$, then $\\operatorname{Scal}_\\infty(y)\\le \\operatorname{Scal}_\\infty(x)$",
+      "id": "weak-increase",
+      "lean_fragment": "GibiliscoIsolaLogSimplex.scalInfty y ≤ GibiliscoIsolaLogSimplex.scalInfty x ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with strict inequality whenever $x$ is not a coordinate permutation of $y$.",
+      "id": "strict-increase",
+      "lean_fragment": "((¬ ∃ σ : Equiv.Perm (Fin n), x = y ∘ σ) →\n          GibiliscoIsolaLogSimplex.scalInfty y < GibiliscoIsolaLogSimplex.scalInfty x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target registers the endpoint with explicit simplex coordinates, the pullback metric, the Ricci contraction and both inequalities. A separate Solution.lean cites the fixed upstream result.",
+      "credit": "Paolo Gibilisco and Tommaso Isola posed the conjecture in arXiv:math-ph/0407007v2, §4.2, printed p. 11. The fixed TrureTuring declaration LogScalarCurvatureMonotone.result gives the formal proof of the logarithmic endpoint.",
+      "motivation": "The conjecture asks whether logarithmic pullback scalar curvature increases as positive probability vectors become more mixed, with strict increase between comparable distinct permutation classes.",
+      "statement": "For every integer $n\\ge 3$, let $\\operatorname{Scal}_\\infty$ be the scalar curvature of the Euclidean pullback metric on the open probability simplex $\\mathcal P_n^1$ under the coordinatewise logarithm $A_\\infty(x)=(\\log x_1,\\ldots,\\log x_n)$. Prove that if $x,y\\in\\mathcal P_n^1$ and $x$ is more mixed than $y$, then $\\operatorname{Scal}_\\infty(y)\\le \\operatorname{Scal}_\\infty(x)$, with strict inequality whenever $x$ is not a coordinate permutation of $y$.",
+      "title": "Gibilisco–Isola Conjecture 4.1 at p = ∞ for Logarithmic Scalar Curvature"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义正概率单纯形坐标、对数拉回度量、Ricci 张量缩并和两条曲率不等式。独立解答文件引用固定版本的上游定理。",
+      "credit": "Paolo Gibilisco 与 Tommaso Isola 在 arXiv:math-ph/0407007v2 第 4.2 节印刷第 11 页提出猜想。TrureTuring 的固定声明 LogScalarCurvatureMonotone.result 给出对数端点的形式化证明。",
+      "motivation": "这一猜想检验对数拉回度量的标量曲率是否随概率向量的混合程度增大，并在可比较的不同坐标置换类之间严格增大。",
+      "statement": "对每个整数 $n\\ge 3$，在开概率单纯形 $\\mathcal P_n^1$ 上，取欧氏度量经逐坐标对数映射 $A_\\infty(x)=(\\log x_1,\\ldots,\\log x_n)$ 的拉回，记其标量曲率为 $\\operatorname{Scal}_\\infty$。证明对任意 $x,y\\in\\mathcal P_n^1$，若 $x$ 比 $y$ 更混合，则 $\\operatorname{Scal}_\\infty(y)\\le \\operatorname{Scal}_\\infty(x)$，且当 $x$ 不能由 $y$ 的坐标置换得到时，该不等式为严格不等式。",
+      "title": "Gibilisco–Isola 猜想 4.1 的对数端点（p = ∞）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165003-9490-GibiliscoIsolaLogSimplexScalarCurvature",
+  "review_scope": {
+    "boundary_cases": "The first dimension is three. Zero coordinates lie outside the domain. The empty prefix is zero on both sides. Permutations satisfy the weak comparison in both directions, with strictness conditional on the absence of a permutation.",
+    "correspondence": {
+      "conclusion": "The logarithmic scalar curvature of y is at most that of x. It is strictly less if x is outside the permutation orbit of y.",
+      "correspondence": "The frozen README and decoded English and Chinese publication express the same mathematical statement as Lean. The chart recovers the last coordinate, the metric differentiates the coordinatewise log, and Ricci contraction supplies the scalar in both comparisons.",
+      "definitions": "Definitions 2.1 and 2.3 specify the positive simplex and mixing. Definition 2.4 specifies the two comparisons. Definitions 4.3 and 4.4 specify the logarithmic pullback and scalar curvature.",
+      "hypotheses": "Every n ≥ 3 and every pair x, y of positive real n-vectors of sum one with x more mixed than y. Strictness also requires x to lie outside the permutation orbit of y.",
+      "reviewer": "site-review-mxcY-A1BbtxkAmlyS3FaG8Satzwn5YQnC_ViOf9lEjY",
+      "scope": "The review covers the commutative p = ∞ endpoint of Conjecture 4.1. Finite-p ranges, quantum Conjecture 4.2 and the WYD and Petz questions have separate locations.",
+      "source_statement": "Conjecture 4.1, §4.2, printed p. 11, second bullet restricted to p = ∞. Logarithmic scalar curvature is strictly Schur-increasing for n > 2."
+    },
+    "dependencies": "Target.lean imports Mathlib. Its definitions express the entire statement. The separate proof wrapper imports the theorem at the pinned TrureTuring revision.",
+    "domains": "The domain is the open normalized positive simplex of real n-vectors for each n ≥ 3. Its chart uses n minus one free coordinates.",
+    "nonvacuity": "For all n ≥ 3, take uniform x and obtain y by adding δ to one coordinate and subtracting δ from another, with 0 < δ < 1/n. Both are positive and normalized, and x is more mixed than y with a different coordinate multiset.",
+    "preparer": "site-publication-4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
+    "reviewer": "site-review-mxcY-A1BbtxkAmlyS3FaG8Satzwn5YQnC_ViOf9lEjY",
+    "source_sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640",
+    "target_digest": "5223b1330a52f276f4e3320035e05d430d5f7995c311e598f4f37b490606bdc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Gibilisco",
+      "Tommaso Isola"
+    ],
+    "locator": "§4.2, Conjecture 4.1, second bullet at p = ∞, printed p. 11.",
+    "path": "README.md",
+    "prior_credit": "Paolo Gibilisco and Tommaso Isola posed the p = ∞ endpoint as part of Conjecture 4.1. The cited TrureTuring theorem proves the endpoint in every dimension n ≥ 3, including strict increase under mixing outside permutation classes.",
+    "revision": "4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
+    "sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640"
+  },
+  "source_digest": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640",
+  "sources": {
+    "README.md": {
+      "sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/- Coordinate definitions adapted from TrureTuring at the fixed revision.\n   0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5\n   D5/S3/Geometry/AlphaGeometry/PositiveSimplexGeometryAndMixing.lean, lines 165–195. -/\n\n/-- The simplex of strictly positive probability vectors. -/\nnoncomputable def GibiliscoIsolaLogSimplex.simplex (n : ℕ) : Set (Fin n → ℝ) :=\n  {x | (∀ i, 0 < x i) ∧ (∑ i, x i = 1)}\n\n/-- Simplex coordinates obtained by determining the last coordinate from the total mass. -/\nnoncomputable def GibiliscoIsolaLogSimplex.chart {n : ℕ} (t : Fin (n - 1) → ℝ) : Fin n → ℝ :=\n  fun k => if h : k.val < n - 1 then t ⟨k.val, h⟩ else 1 - ∑ i, t i\n\n/-- The Euclidean pullback metric under the coordinatewise logarithm. -/\nnoncomputable def GibiliscoIsolaLogSimplex.metric {n : ℕ} (t : Fin (n - 1) → ℝ) :\n    Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ :=\n  fun i j => ∑ k,\n    (fderiv ℝ (fun s => Real.log (GibiliscoIsolaLogSimplex.chart s k)) t (Pi.single i 1)) *\n      (fderiv ℝ (fun s => Real.log (GibiliscoIsolaLogSimplex.chart s k)) t (Pi.single j 1))\n\n/-- Christoffel symbols of the pullback metric in the simplex coordinates. -/\nnoncomputable def GibiliscoIsolaLogSimplex.christoffel {n : ℕ}\n    (t : Fin (n - 1) → ℝ) (k i j : Fin (n - 1)) : ℝ :=\n  (1 / 2 : ℝ) * ∑ l,\n    (GibiliscoIsolaLogSimplex.metric t)⁻¹ k l *\n      (fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s l j) t (Pi.single i 1) +\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s l i) t (Pi.single j 1) -\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.metric s i j) t (Pi.single l 1))\n\n/-- The Ricci tensor in the simplex coordinates. -/\nnoncomputable def GibiliscoIsolaLogSimplex.ricci {n : ℕ}\n    (t : Fin (n - 1) → ℝ) (i j : Fin (n - 1)) : ℝ :=\n  ∑ k,\n    (fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.christoffel s k i j) t (Pi.single k 1) -\n       fderiv ℝ (fun s => GibiliscoIsolaLogSimplex.christoffel s k i k) t (Pi.single j 1) +\n       (∑ l, (GibiliscoIsolaLogSimplex.christoffel t k k l *\n           GibiliscoIsolaLogSimplex.christoffel t l i j -\n         GibiliscoIsolaLogSimplex.christoffel t k j l *\n           GibiliscoIsolaLogSimplex.christoffel t l i k)))\n\n/-- The scalar curvature obtained by contracting Ricci with the inverse metric. -/\nnoncomputable def GibiliscoIsolaLogSimplex.scalarCurvature {n : ℕ} (t : Fin (n - 1) → ℝ) : ℝ :=\n  ∑ i, ∑ j, (GibiliscoIsolaLogSimplex.metric t)⁻¹ i j * GibiliscoIsolaLogSimplex.ricci t i j\n\n/-- The logarithmic scalar curvature at a simplex point. -/\nnoncomputable def GibiliscoIsolaLogSimplex.scalInfty {n : ℕ} (x : Fin n → ℝ) : ℝ :=\n  GibiliscoIsolaLogSimplex.scalarCurvature (fun i => x (Fin.castLE (Nat.sub_le n 1) i))\n\n/-- The coordinates in decreasing order. -/\nnoncomputable def GibiliscoIsolaLogSimplex.desc {n : ℕ} (x : Fin n → ℝ) : List ℝ :=\n  (List.ofFn x).mergeSort (fun a b => decide (b ≤ a))\n\nnoncomputable def GibiliscoIsolaLogSimplex.prefixSum (xs : List ℝ) (k : ℕ) : ℝ := (xs.take k).sum\n\n/-- The majorization relation in the paper, with the more mixed vector first. -/\nnoncomputable def GibiliscoIsolaLogSimplex.moreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  (∀ k < n,\n    GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc x) k ≤\n      GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc y) k) ∧\n    GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc x) n =\n      GibiliscoIsolaLogSimplex.prefixSum (GibiliscoIsolaLogSimplex.desc y) n\n\n/-- Gibilisco–Isola Conjecture 4.1 at the logarithmic endpoint p = ∞. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ x y : Fin n → ℝ,\n    x ∈ GibiliscoIsolaLogSimplex.simplex n → y ∈ GibiliscoIsolaLogSimplex.simplex n →\n    GibiliscoIsolaLogSimplex.moreMixed x y →\n      GibiliscoIsolaLogSimplex.scalInfty y ≤ GibiliscoIsolaLogSimplex.scalInfty x ∧\n        ((¬ ∃ σ : Equiv.Perm (Fin n), x = y ∘ σ) →\n          GibiliscoIsolaLogSimplex.scalInfty y < GibiliscoIsolaLogSimplex.scalInfty x)\n",
+    "state": "preparing",
+    "target_digest": "5223b1330a52f276f4e3320035e05d430d5f7995c311e598f4f37b490606bdc3"
+  },
+  "target_id": "proposition"
+}

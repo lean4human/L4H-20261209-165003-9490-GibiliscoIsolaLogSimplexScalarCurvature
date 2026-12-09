@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible dimension is n = 3. Theorem 4.1 treats plane-curve curvature at n = 2.",
+      "clause": "dimension",
+      "conclusion": "Each eligible dimension has both the weak and strict curvature comparisons.",
+      "definitions": "Fin n → ℝ represents an n-coordinate real vector. The paper labels entries from one.",
+      "dependencies": "Mathlib supplies natural-number order and real-valued functions on finite index sets.",
+      "hypotheses": "The threshold 3 ≤ n is equivalent to n > 2. Both vectors must belong to the positive simplex.",
+      "nonvacuity": "The uniform vector with coordinates 1/n exists in every eligible dimension.",
+      "quantifiers": "The dimension quantifier covers every natural number at least three and every ordered pair of real n-vectors.",
+      "scope_and_credit": "Gibilisco and Isola set n > 2 in Conjecture 4.1 on printed page 11. This target fixes p = ∞.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes zero coordinates and is open relative to the sum-one hyperplane. Repeated coordinates are allowed.",
+      "clause": "positive-simplex",
+      "conclusion": "Each of the two curvatures compared in the claim is evaluated on the open positive probability simplex.",
+      "definitions": "The simplex is the intersection of the positive orthant and the affine hyperplane of total mass one.",
+      "dependencies": "Finite summation over Fin n implements the total-mass equation over all n source coordinates.",
+      "hypotheses": "Positivity supplies a real logarithm for each input coordinate. Normalization determines the final coordinate.",
+      "nonvacuity": "The n entries of the uniform vector are positive and sum to one for every n ≥ 3.",
+      "quantifiers": "Both x and y must satisfy positivity at every index and one total-sum equation.",
+      "scope_and_credit": "Definition 2.1 on printed page 3 supplies the positive domain for the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive chart is open. The derivative is injective there because its first n minus one components have diagonal entries 1/x_i.",
+      "clause": "log-pullback",
+      "conclusion": "The component formula gives the pullback of the Euclidean metric by A at the logarithmic endpoint.",
+      "definitions": "The chart appends one minus the sum of its free coordinates. The metric takes Euclidean inner products of the differential of coordinatewise log under this chart.",
+      "dependencies": "The construction uses the Mathlib Fréchet derivative, coordinate basis vectors Pi.single and finite summation.",
+      "hypotheses": "All entries of the chart reconstruction are positive at simplex inputs, so their logarithms and derivatives are the usual real ones.",
+      "nonvacuity": "At the uniform point all coordinates are positive and the diagonal entries of the logarithmic differential are nonzero.",
+      "quantifiers": "Each chart point has n minus one free real coordinates. Each metric entry sums over all n image coordinates.",
+      "scope_and_credit": "Definition 4.3 on printed page 10 supplies the coordinatewise log at p = ∞. Finite-p maps have separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive simplex points the metric is invertible. The dimension threshold places the claim in the setting of §4.2.",
+      "clause": "scalar-curvature",
+      "conclusion": "Both comparisons use the intrinsic scalar curvature of this logarithmic pullback, with the sign convention giving positive round-sphere curvature.",
+      "definitions": "The metric derivative and inverse give the Christoffel symbols. Their derivatives and products give Ricci, which is contracted against the inverse metric.",
+      "dependencies": "The scalar depends on the chart metric, the Fréchet derivative and the Mathlib matrix inverse.",
+      "hypotheses": "Normalization recovers the last coordinate. On the open positive chart the induced Gram matrix is positive definite.",
+      "nonvacuity": "At the uniform point the chart has a neighborhood of positive coordinates and a nondegenerate metric.",
+      "quantifiers": "For every eligible simplex vector the curvature is evaluated at its first n minus one coordinates.",
+      "scope_and_credit": "Definition 4.4 names the curvature of Definition 4.3. The positive sphere value on printed page 10 fixes the sign convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal coordinate values retain their multiplicity. Their relative positions leave the sums unchanged.",
+      "clause": "descending-order",
+      "conclusion": "The resulting list supplies the decreasing rearrangement for the prefix sums in Definition 2.3.",
+      "definitions": "List.ofFn lists all coordinates. The comparator b ≤ a orders a before b in nonincreasing order.",
+      "dependencies": "Mathlib List.ofFn and mergeSort implement the decreasing rearrangement that prefixSum consumes.",
+      "hypotheses": "Sorting uses real order. The simplex assumptions apply when the two sorted vectors are compared.",
+      "nonvacuity": "The uniform vector yields a list of all ties. A nonconstant vector is sorted with all entries retained.",
+      "quantifiers": "For every real vector the sort operates on the full list of n coordinates with their multiplicities.",
+      "scope_and_credit": "The paragraph before Definition 2.3 on printed page 3 explicitly orders x-down-arrow in decreasing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix allowed by Lean is zero on both sides. At length n the predicate instead requires equality.",
+      "clause": "mixing-order",
+      "conclusion": "The Lean hypothesis moreMixed x y implements the paper’s x ≻ y and orders the curvature comparison.",
+      "definitions": "The sum of List.take k implements the sorted prefix. The more mixed vector is on the left of the prefix inequality.",
+      "dependencies": "The predicate uses desc, List.take and List.sum and retains full-sum equality independently of normalization.",
+      "hypotheses": "The hypothesis includes all proper prefix inequalities and a total equality. Each simplex membership already gives total one.",
+      "nonvacuity": "The uniform vector is more mixed than a vector obtained by perturbing two coordinates by opposite small amounts.",
+      "quantifiers": "The predicate checks every proper prefix of both decreasing rearrangements and equality at full length n.",
+      "scope_and_credit": "Definition 2.3 on printed page 3 fixes the direction used throughout the source conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Permutations yield equal sorted sums. The weak comparison in both orientations gives equality of curvatures.",
+      "clause": "weak-increase",
+      "conclusion": "The less mixed y has scalar curvature at most that of the more mixed x, as in Definition 2.4.",
+      "definitions": "The relation moreMixed and the function scalInfty interpret the order and the two sides of the curvature comparison.",
+      "dependencies": "The weak conclusion uses the positive normalized domain, the decreasing-prefix relation and the logarithmic curvature.",
+      "hypotheses": "The weak inequality is required under simplex membership and mixing, including pairs related by coordinate permutation.",
+      "nonvacuity": "Identical uniform vectors meet the hypotheses. Opposite small perturbations give distinct comparable vectors.",
+      "quantifiers": "Every eligible dimension and pair satisfying membership and mixing is covered by this conjunct.",
+      "scope_and_credit": "Definition 2.4 on printed page 4 gives the weak part of the source’s strict Schur increase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied entries remain admissible. Strictness depends on the entire coordinate multisets with multiplicity.",
+      "clause": "strict-increase",
+      "conclusion": "The strict conclusion is scalInfty y < scalInfty x, in the same orientation as the weak inequality.",
+      "definitions": "Equiv.Perm (Fin n) is a bijection of all coordinate indices. The equation x = y ∘ σ implements the permutation action.",
+      "dependencies": "The negated existential ranges over all index permutations and function composition expresses their action.",
+      "hypotheses": "The implication retains all earlier assumptions and adds absence of a coordinate permutation for strictness.",
+      "nonvacuity": "The uniform vector and a positive vector with two oppositely perturbed coordinates meet the strict hypothesis.",
+      "quantifiers": "The strict implication covers every eligible more-mixed pair outside the same coordinate permutation class.",
+      "scope_and_credit": "Definition 2.4 on printed page 4 gives the permutation exception used in the second bullet of Conjecture 4.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf4b0bb88f5cd7dadb4402aa15973c35148e40d24248184492f351d9f9f245c4",
+  "repository": "lean4human/L4H-20261209-165003-9490-GibiliscoIsolaLogSimplexScalarCurvature",
+  "reviewer_operation": "site-review-mxcY-A1BbtxkAmlyS3FaG8Satzwn5YQnC_ViOf9lEjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README anchors the dimension, normalized positive domain, logarithmic pullback, scalar curvature, decreasing rearrangement, mixing and both inequalities. Definitions 2.1, 2.3–2.4 and 4.3–4.4 give these clauses their meaning for Conjecture 4.1 at p = ∞. Each clause is anchored to the exact Lean text, including the full dimension range and the permutation condition. The finite-p ranges and quantum conjectures have independent source coordinates.",
+  "source_digest": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一端点检验对数拉回度量的标量曲率能否刻画正概率向量的混合程度，即在按坐标置换取等价类后随混合严格增大。"
         }
       },
+      "review": {
+        "boundary_cases": "The first dimension is three. Zero coordinates lie outside the domain. The empty prefix is zero on both sides. Permutations satisfy the weak comparison in both directions, with strictness conditional on the absence of a permutation.",
+        "correspondence": {
+          "conclusion": "The logarithmic scalar curvature of y is at most that of x. It is strictly less if x is outside the permutation orbit of y.",
+          "correspondence": "The frozen README and decoded English and Chinese publication express the same mathematical statement as Lean. The chart recovers the last coordinate, the metric differentiates the coordinatewise log, and Ricci contraction supplies the scalar in both comparisons.",
+          "definitions": "Definitions 2.1 and 2.3 specify the positive simplex and mixing. Definition 2.4 specifies the two comparisons. Definitions 4.3 and 4.4 specify the logarithmic pullback and scalar curvature.",
+          "hypotheses": "Every n ≥ 3 and every pair x, y of positive real n-vectors of sum one with x more mixed than y. Strictness also requires x to lie outside the permutation orbit of y.",
+          "reviewer": "site-review-mxcY-A1BbtxkAmlyS3FaG8Satzwn5YQnC_ViOf9lEjY",
+          "scope": "The review covers the commutative p = ∞ endpoint of Conjecture 4.1. Finite-p ranges, quantum Conjecture 4.2 and the WYD and Petz questions have separate locations.",
+          "source_statement": "Conjecture 4.1, §4.2, printed p. 11, second bullet restricted to p = ∞. Logarithmic scalar curvature is strictly Schur-increasing for n > 2."
+        },
+        "dependencies": "Target.lean imports Mathlib. Its definitions express the entire statement. The separate proof wrapper imports the theorem at the pinned TrureTuring revision.",
+        "domains": "The domain is the open normalized positive simplex of real n-vectors for each n ≥ 3. Its chart uses n minus one free coordinates.",
+        "evidence": {
+          "audit_sha256": "8c123fc35eea5523b9a40659f1e727f93250c7fa1786cba7a402a9638ce289ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf4b0bb88f5cd7dadb4402aa15973c35148e40d24248184492f351d9f9f245c4"
+        },
+        "nonvacuity": "For all n ≥ 3, take uniform x and obtain y by adding δ to one coordinate and subtracting δ from another, with 0 < δ < 1/n. Both are positive and normalized, and x is more mixed than y with a different coordinate multiset.",
+        "preparer": "site-publication-4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
+        "reviewer": "site-review-mxcY-A1BbtxkAmlyS3FaG8Satzwn5YQnC_ViOf9lEjY",
+        "source_sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640",
+        "target_digest": "5223b1330a52f276f4e3320035e05d430d5f7995c311e598f4f37b490606bdc3"
+      },
       "source": {
         "authors": [
           "Paolo Gibilisco",
@@ -35,7 +59,7 @@
         "revision": "4abe8f06f034219c5e4510102fe00ccfc31cbe6b",
         "sha256": "7f2bd991762419e314c2c6b328e6169fb48d2f38b24353669a84d5436d616640"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5223b1330a52f276f4e3320035e05d430d5f7995c311e598f4f37b490606bdc3"
     }
   }
